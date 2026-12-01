@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Shopify Store Intelligence & Product Catalog Results",
+  "description": "Dataset of extracted Shopify products/SKUs plus executive store intelligence profiles.",
+  "type": "object",
+  "properties": {
+    "productsDataset": {
+      "type": "string",
+      "title": "Products & SKU Dataset",
+      "description": "Structured Shopify product, variant, pricing, discount, and launch-velocity records.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "storeIntelligence": {
+      "type": "string",
+      "title": "Store Intelligence Summary",
+      "description": "Detected Shopify theme, apps/pixels, public contact emails, social links, and price-band analytics per store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/STORE_INTELLIGENCE"
+    }
+  }
+}

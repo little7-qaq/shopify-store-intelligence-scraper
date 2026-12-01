@@ -1,0 +1,36 @@
+# Shopify Store Intelligence, Catalog, Pricing & Contact Scraper (MCP)
+
+Extract **complete Shopify product catalogs, SKU variants, compare-at discount percentages, 90-day new launches, installed marketing apps/pixels, Shopify theme metadata, and public contact emails & social profiles** in one ultra-fast run.
+
+Built with **browser TLS impersonation (`got-scraping`)** to bypass standard HTTP `local_rate_limited` errors—ideal for **E-Commerce Competitive Intelligence, Product Research, B2B Lead Enrichment, n8n/Make Workflows, and AI Agents via Apify MCP**.
+
+---
+
+## What You Get Per Store
+
+1. **Full Product & SKU Dataset (`productsDataset`)**:
+   - Product ID, Title, Handle, Product Type, Vendor, Tags, Currency
+   - `minPrice`, `maxPrice`, `maxCompareAtPrice`, computed `maxDiscountPct`
+   - `variantCount`, `availableVariants`, plus detailed `variants[]` array (SKU, option title, price, stock)
+   - **Velocity Signals**: `publishedAt`, `updatedAt`, `isNewLast90Days`, `isUpdatedLast14Days`
+2. **Executive Store Intelligence (`STORE_INTELLIGENCE` in Key-Value Store)**:
+   - Detected Shopify theme name, active currency, country hint, collections count
+   - **Pricing Strategy Breakdown**: Min / Median / Average / Max price, % of catalog discounted, average discount %, and 4 price-band buckets (`<$30`, `$30–$80`, `$80–$200`, `$200+`)
+   - **Installed Marketing & Tech Stack** (20+ signatures: Klaviyo, Meta Pixel, TikTok Pixel, GA4, Judge.me, Loox, Yotpo, Okendo, Recharge, Gorgias, Omnisend, Shop Pay, Klarna, Afterpay, etc.)
+   - **Public Contacts & Social Profiles**: Public store emails (`support@`, `info@`, `hello@`) and official Instagram, TikTok, Facebook, YouTube, X, Pinterest URLs
+
+---
+
+## Example Input
+
+```json
+{
+  "storeUrls": [
+    "https://allbirds.com",
+    "https://gymshark.com"
+  ],
+  "maxProductsPerStore": 250,
+  "includeStoreIntelligence": true,
+  "onlyNewLast90Days": false
+}
+```

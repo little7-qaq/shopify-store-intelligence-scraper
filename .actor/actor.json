@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-store-intelligence-scraper",
+  "title": "Shopify Store Intelligence, Catalog, Pricing & Contact Scraper (MCP)",
+  "description": "Extract full Shopify product catalogs, SKU variants, compare-at discounts, 90-day new launches, installed marketing apps/pixels, theme info, and public contact emails & social links in one fast run. Built with browser TLS impersonation for high success rates.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

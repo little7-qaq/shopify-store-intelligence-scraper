@@ -1,0 +1,43 @@
+{
+  "title": "Shopify Store Intelligence & Catalog Scraper Input",
+  "description": "Provide one or more Shopify storefront URLs to extract full product catalogs, SKU pricing bands, 90-day new launches, detected marketing apps/pixels, and public contact emails.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Shopify Store URLs",
+      "type": "array",
+      "description": "List of Shopify store domains or URLs to inspect (e.g. 'https://allbirds.com', 'https://gymshark.com').",
+      "editor": "stringList",
+      "prefill": [
+        "https://allbirds.com"
+      ],
+      "default": [
+        "https://allbirds.com"
+      ]
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products per Store",
+      "type": "integer",
+      "description": "Maximum number of products to extract per Shopify store (1 to 2500).",
+      "minimum": 1,
+      "maximum": 2500,
+      "default": 250
+    },
+    "includeStoreIntelligence": {
+      "title": "Enrich Store Tech Stack, Apps, Pricing Bands & Public Contacts",
+      "type": "boolean",
+      "description": "Detect installed Shopify apps/pixels (Klaviyo, Meta/TikTok Pixel, Judge.me, Loox, Recharge, Gorgias, etc.), public emails, social profiles, theme name, and price-band analytics.",
+      "default": true
+    },
+    "onlyNewLast90Days": {
+      "title": "Only Output Products Launched in Last 90 Days",
+      "type": "boolean",
+      "description": "When enabled, dataset product rows are filtered to items published within the last 90 days for new-launch monitoring.",
+      "default": false
+    }
+  },
+  "required": [
+    "storeUrls"
+  ]
+}

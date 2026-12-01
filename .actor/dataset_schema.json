@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "storeDomain": { "type": "string", "title": "Store Domain", "description": "Normalized Shopify store domain." },
+      "productId": { "type": "string", "title": "Product ID", "description": "Shopify product ID." },
+      "title": { "type": "string", "title": "Title", "description": "Product title." },
+      "productType": { "type": "string", "title": "Product Type", "description": "Shopify product category/type." },
+      "vendor": { "type": "string", "title": "Vendor", "description": "Brand or vendor name." },
+      "minPrice": { "type": "number", "title": "Min Price", "description": "Lowest active variant price." },
+      "maxPrice": { "type": "number", "title": "Max Price", "description": "Highest active variant price." },
+      "maxCompareAtPrice": { "type": "number", "title": "Compare-At Price", "description": "Highest strike-through compare-at price." },
+      "maxDiscountPct": { "type": "integer", "title": "Max Discount %", "description": "Largest discount percentage across variants." },
+      "variantCount": { "type": "integer", "title": "Variants", "description": "Total SKU variants." },
+      "availableVariants": { "type": "integer", "title": "In-Stock Variants", "description": "Number of variants currently in stock." },
+      "isNewLast90Days": { "type": "boolean", "title": "New (90d)", "description": "True if published within the last 90 days." },
+      "publishedAt": { "type": "string", "title": "Published At", "description": "Original product launch timestamp." },
+      "updatedAt": { "type": "string", "title": "Updated At", "description": "Latest update/repricing timestamp." },
+      "productUrl": { "type": "string", "title": "Product URL", "description": "Direct product page URL." }
+    },
+    "required": ["storeDomain", "title", "minPrice"]
+  },
+  "views": {
+    "overview": {
+      "title": "Shopify Catalog Overview",
+      "transformation": {
+        "fields": ["storeDomain", "title", "productType", "minPrice", "maxDiscountPct", "variantCount", "isNewLast90Days", "publishedAt", "productUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "storeDomain": { "label": "Store", "format": "text" },
+          "title": { "label": "Product", "format": "text" },
+          "productType": { "label": "Category", "format": "text" },
+          "minPrice": { "label": "Price", "format": "number" },
+          "maxDiscountPct": { "label": "Discount %", "format": "number" },
+          "variantCount": { "label": "SKUs", "format": "number" },
+          "isNewLast90Days": { "label": "90d New", "format": "boolean" },
+          "publishedAt": { "label": "Launched", "format": "date" },
+          "productUrl": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
