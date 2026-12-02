@@ -34,3 +34,12 @@ Built with **browser TLS impersonation (`got-scraping`)** to bypass standard HTT
   "onlyNewLast90Days": false
 }
 ```
+
+
+---
+
+## More Tools by GeoFix Labs (Apify Store & MCP)
+
+- **Apple App Store Reviews & Pain-Point Analyzer (MCP)**: https://apify.com/geofix-labs/app-store-reviews-pain-analyzer
+- **Shopify Store Intelligence, Catalog & Pricing Scraper (MCP)**: https://apify.com/geofix-labs/shopify-store-intelligence-scraper
+- **E-Commerce GEO (/llms.txt, Schema) & EU EAA Auto-Fix (MCP)**: https://apify.com/geofix-labs/ecommerce-geo-eaa-autofix-mcp
