@@ -10,7 +10,7 @@
       "vendor": { "type": "string", "title": "Vendor", "description": "Brand or vendor name." },
       "minPrice": { "type": "number", "title": "Min Price", "description": "Lowest active variant price." },
       "maxPrice": { "type": "number", "title": "Max Price", "description": "Highest active variant price." },
-      "maxCompareAtPrice": { "type": "number", "title": "Compare-At Price", "description": "Highest strike-through compare-at price." },
+      "maxCompareAtPrice": { "type": ["number", "null"], "title": "Compare-At Price", "description": "Highest strike-through compare-at price." },
       "maxDiscountPct": { "type": "integer", "title": "Max Discount %", "description": "Largest discount percentage across variants." },
       "variantCount": { "type": "integer", "title": "Variants", "description": "Total SKU variants." },
       "availableVariants": { "type": "integer", "title": "In-Stock Variants", "description": "Number of variants currently in stock." },

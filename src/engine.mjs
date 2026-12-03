@@ -36,7 +36,7 @@ const APP_SIGNATURES = [
   { name: 'Afterpay', re: /afterpay\.com|static\.afterpay/i },
 ];
 
-async function httpGet(url, timeoutMs = 15000, proxyConfiguration = null, maxAttempts = 3) {
+async function httpGet(url, timeoutMs = 12000, proxyConfiguration = null, maxAttempts = 2) {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     let proxyUrl;
     if (proxyConfiguration) {
@@ -217,20 +217,26 @@ export async function scrapeShopifyStore({
   }
 
   if (rawProducts.length === 0) {
-    const smRes = await httpGet(`${origin}/sitemap_products_1.xml?from=1&to=999999999999999`, 15000, proxyConfiguration);
-    const smText = smRes.ok ? smRes.text : (await httpGet(`${origin}/sitemap_products_1.xml`, 15000, proxyConfiguration)).text;
+    const smRes = await httpGet(`${origin}/sitemap_products_1.xml?from=1&to=999999999999999`, 12000, proxyConfiguration, 2);
+    const smText = smRes.ok ? smRes.text : (await httpGet(`${origin}/sitemap_products_1.xml`, 12000, proxyConfiguration, 2)).text;
     if (smText) {
-      const handles = [...new Set([...smText.matchAll(/\/products\/([a-zA-Z0-9_-]+)</g)].map((m) => m[1]))].slice(0, Math.min(maxProductsPerStore, 25));
-      for (const handle of handles) {
-        const pRes = await httpGet(`${origin}/products/${handle}.json`, 12000, proxyConfiguration, 2);
-        if (pRes.ok) {
-          try {
-            const pj = JSON.parse(pRes.text);
-            if (pj?.product) {
-              rawProducts.push(pj.product);
-              storeSignals.isShopify = true;
-            }
-          } catch {}
+      const handles = [...new Set([...smText.matchAll(/\/products\/([a-zA-Z0-9_-]+)</g)].map((m) => m[1]))].slice(0, Math.min(maxProductsPerStore, 20));
+      const chunkSize = 5;
+      for (let i = 0; i < handles.length; i += chunkSize) {
+        const chunk = handles.slice(i, i + chunkSize);
+        const results = await Promise.all(
+          chunk.map((handle) => httpGet(`${origin}/products/${handle}.json`, 10000, proxyConfiguration, 1))
+        );
+        for (const pRes of results) {
+          if (pRes.ok) {
+            try {
+              const pj = JSON.parse(pRes.text);
+              if (pj?.product) {
+                rawProducts.push(pj.product);
+                storeSignals.isShopify = true;
+              }
+            } catch {}
+          }
         }
       }
     }
@@ -285,7 +291,7 @@ export async function scrapeShopifyStore({
       currency: storeSignals.currency || 'USD',
       minPrice: Number(minPrice.toFixed(2)),
       maxPrice: Number(maxPrice.toFixed(2)),
-      maxCompareAtPrice: maxCompareAtPrice ? Number(maxCompareAtPrice.toFixed(2)) : null,
+      maxCompareAtPrice: maxCompareAtPrice ? Number(maxCompareAtPrice.toFixed(2)) : Number(maxPrice.toFixed(2)),
       maxDiscountPct,
       variantCount: variants.length,
       availableVariants: variants.filter((v) => v.available !== false).length,
