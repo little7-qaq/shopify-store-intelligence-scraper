@@ -36,41 +36,68 @@ const APP_SIGNATURES = [
   { name: 'Afterpay', re: /afterpay\.com|static\.afterpay/i },
 ];
 
-async function httpGet(url, timeoutMs = 15000) {
-  if (gotScrapingFn) {
+async function httpGet(url, timeoutMs = 15000, proxyConfiguration = null, maxAttempts = 3) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    let proxyUrl;
+    if (proxyConfiguration) {
+      try {
+        proxyUrl = await proxyConfiguration.newUrl(`shopify_${Date.now()}_${attempt}_${Math.floor(Math.random() * 10000)}`);
+      } catch {
+        proxyUrl = undefined;
+      }
+    }
+
+    if (gotScrapingFn) {
+      try {
+        const res = await gotScrapingFn({
+          url,
+          ...(proxyUrl ? { proxyUrl } : {}),
+          timeout: { request: timeoutMs },
+          throwHttpErrors: false,
+          followRedirect: true,
+          headerGeneratorOptions: {
+            browsers: [{ name: 'chrome', minVersion: 120 }],
+            operatingSystems: ['macos', 'windows'],
+          },
+        });
+        const text = typeof res.body === 'string' ? res.body : String(res.body || '');
+        const blocked = res.statusCode === 403 || res.statusCode === 429 || text.trim() === 'local_rate_limited';
+        const ok = res.statusCode >= 200 && res.statusCode < 300 && !blocked;
+        if (ok || (!blocked && res.statusCode < 500) || attempt === maxAttempts) {
+          return { ok, status: res.statusCode, finalUrl: res.url || url, text, usedProxy: Boolean(proxyUrl) };
+        }
+        continue;
+      } catch (err) {
+        if (attempt === maxAttempts) {
+          return { ok: false, status: 0, finalUrl: url, text: '', error: err?.message || String(err), usedProxy: Boolean(proxyUrl) };
+        }
+        continue;
+      }
+    }
+
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
-      const res = await gotScrapingFn({
-        url,
-        timeout: { request: timeoutMs },
-        throwHttpErrors: false,
-        followRedirect: true,
-        headerGeneratorOptions: {
-          browsers: [{ name: 'chrome', minVersion: 120 }],
-          operatingSystems: ['macos', 'windows'],
-        },
+      const res = await fetch(url, {
+        headers: { 'User-Agent': UA, Accept: 'application/json,text/html;q=0.9,*/*;q=0.8' },
+        redirect: 'follow',
+        signal: ctrl.signal,
       });
-      const text = typeof res.body === 'string' ? res.body : String(res.body || '');
-      const ok = res.statusCode >= 200 && res.statusCode < 300 && text.trim() !== 'local_rate_limited';
-      return { ok, status: res.statusCode, finalUrl: res.url || url, text };
+      const text = await res.text();
+      const blocked = res.status === 403 || res.status === 429 || text.trim() === 'local_rate_limited';
+      const ok = res.ok && !blocked;
+      if (ok || (!blocked && res.status < 500) || attempt === maxAttempts) {
+        return { ok, status: res.status, finalUrl: res.url || url, text, usedProxy: false };
+      }
     } catch (err) {
-      return { ok: false, status: 0, finalUrl: url, text: '', error: err?.message || String(err) };
+      if (attempt === maxAttempts) {
+        return { ok: false, status: 0, finalUrl: url, text: '', error: err?.message || String(err), usedProxy: false };
+      }
+    } finally {
+      clearTimeout(timer);
     }
   }
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      headers: { 'User-Agent': UA, Accept: 'application/json,text/html;q=0.9,*/*;q=0.8' },
-      redirect: 'follow',
-      signal: ctrl.signal,
-    });
-    const text = await res.text();
-    return { ok: res.ok && text.trim() !== 'local_rate_limited', status: res.status, finalUrl: res.url || url, text };
-  } catch (err) {
-    return { ok: false, status: 0, finalUrl: url, text: '', error: err?.message || String(err) };
-  } finally {
-    clearTimeout(timer);
-  }
+  return { ok: false, status: 0, finalUrl: url, text: '' };
 }
 
 export function normalizeOrigin(rawUrl) {
@@ -138,6 +165,7 @@ export async function scrapeShopifyStore({
   maxProductsPerStore = 250,
   includeStoreIntelligence = true,
   onlyNewLast90Days = false,
+  proxyConfiguration = null,
 }) {
   const { origin, domain } = normalizeOrigin(storeUrl);
 
@@ -152,7 +180,7 @@ export async function scrapeShopifyStore({
   };
 
   if (includeStoreIntelligence) {
-    const home = await httpGet(origin, 15000);
+    const home = await httpGet(origin, 15000, proxyConfiguration);
     if (home.ok && home.text) {
       storeSignals = extractStoreSignalsFromHtml(home.text);
     }
@@ -161,7 +189,7 @@ export async function scrapeShopifyStore({
   const maxPages = Math.min(Math.ceil(maxProductsPerStore / 250), 10);
   const rawProducts = [];
   for (let page = 1; page <= maxPages; page++) {
-    const res = await httpGet(`${origin}/products.json?limit=250&page=${page}`, 15000);
+    const res = await httpGet(`${origin}/products.json?limit=250&page=${page}`, 15000, proxyConfiguration);
     if (!res.ok) break;
     try {
       const json = JSON.parse(res.text);
@@ -174,10 +202,44 @@ export async function scrapeShopifyStore({
     }
   }
 
+  // Fallback: if /products.json was rate-limited, try /collections/all/products.json or /sitemap_products_1.xml -> /products/<handle>.js
+  if (rawProducts.length === 0) {
+    const colAll = await httpGet(`${origin}/collections/all/products.json?limit=250`, 15000, proxyConfiguration);
+    if (colAll.ok) {
+      try {
+        const json = JSON.parse(colAll.text);
+        if (Array.isArray(json.products) && json.products.length > 0) {
+          rawProducts.push(...json.products);
+          storeSignals.isShopify = true;
+        }
+      } catch {}
+    }
+  }
+
+  if (rawProducts.length === 0) {
+    const smRes = await httpGet(`${origin}/sitemap_products_1.xml?from=1&to=999999999999999`, 15000, proxyConfiguration);
+    const smText = smRes.ok ? smRes.text : (await httpGet(`${origin}/sitemap_products_1.xml`, 15000, proxyConfiguration)).text;
+    if (smText) {
+      const handles = [...new Set([...smText.matchAll(/\/products\/([a-zA-Z0-9_-]+)</g)].map((m) => m[1]))].slice(0, Math.min(maxProductsPerStore, 25));
+      for (const handle of handles) {
+        const pRes = await httpGet(`${origin}/products/${handle}.json`, 12000, proxyConfiguration, 2);
+        if (pRes.ok) {
+          try {
+            const pj = JSON.parse(pRes.text);
+            if (pj?.product) {
+              rawProducts.push(pj.product);
+              storeSignals.isShopify = true;
+            }
+          } catch {}
+        }
+      }
+    }
+  }
+
   const limitedProducts = rawProducts.slice(0, maxProductsPerStore);
   let collectionsCount = 0;
   if (includeStoreIntelligence) {
-    const colRes = await httpGet(`${origin}/collections.json?limit=250`, 10000);
+    const colRes = await httpGet(`${origin}/collections.json?limit=250`, 10000, proxyConfiguration);
     if (colRes.ok) {
       try {
         const cj = JSON.parse(colRes.text);

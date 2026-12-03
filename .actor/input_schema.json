@@ -35,6 +35,18 @@
       "type": "boolean",
       "description": "When enabled, dataset product rows are filtered to items published within the last 90 days for new-launch monitoring.",
       "default": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Apify Proxy settings (enabled by default to prevent Shopify Cloudflare local_rate_limited on datacenter IPs). Switch to RESIDENTIAL group for strict enterprise stores.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      }
     }
   },
   "required": [

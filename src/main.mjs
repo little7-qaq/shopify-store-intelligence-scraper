@@ -13,6 +13,17 @@ try {
   const includeStoreIntelligence = input.includeStoreIntelligence !== false;
   const onlyNewLast90Days = Boolean(input.onlyNewLast90Days);
 
+  let proxyConfiguration = null;
+  try {
+    const proxyInput = input.proxyConfiguration ?? { useApifyProxy: true };
+    if (proxyInput && (proxyInput.useApifyProxy || (Array.isArray(proxyInput.proxyUrls) && proxyInput.proxyUrls.length > 0))) {
+      proxyConfiguration = await Actor.createProxyConfiguration(proxyInput);
+      log.info('Apify Proxy configuration initialized for Shopify requests.');
+    }
+  } catch (err) {
+    log.warning(`Proxy initialization skipped (${err?.message || err}); falling back to direct requests.`);
+  }
+
   const intelligenceList = [];
   let totalProducts = 0;
 
@@ -24,6 +35,7 @@ try {
         maxProductsPerStore,
         includeStoreIntelligence,
         onlyNewLast90Days,
+        proxyConfiguration,
       });
 
       if (products.length > 0) {
