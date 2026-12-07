@@ -1,6 +1,6 @@
 # Shopify Store Intelligence, Catalog, Pricing & Contact Scraper (MCP)
 
-> **Live 243-SKU Sample Table & Showcase**: https://little7-qaq.github.io/shopify-store-intelligence-scraper/ · **Run Free on Apify Store / MCP**: https://apify.com/geofix-labs/shopify-store-intelligence-scraper · **中文跨境选品包**: https://mbd.pub/o/author-bW6Smm5qaA==
+> **Live 243-SKU Sample Table & Showcase**: https://little7-qaq.github.io/shopify-store-intelligence-scraper/ · **Run Free on Apify Store / MCP**: https://apify.com/geofix-labs/shopify-store-intelligence-scraper · **中文 243款样表+导出脚本包 (¥9.9)**: https://mbd.pub/o/bread/YZaXkp9ybQ==
 
 Extract **complete Shopify product catalogs, SKU variants, compare-at discount percentages, 90-day new launches, installed marketing apps/pixels, Shopify theme metadata, and public contact emails & social profiles** in one ultra-fast run.
 
