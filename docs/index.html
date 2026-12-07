@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Store Intelligence, Catalog &amp; Pricing Scraper (MCP) — GeoFix Labs</title>
+  <meta name="description" content="Extract complete Shopify product catalogs, SKU variants, compare-at discount rates, 90-day new launches, installed apps/pixels, and public contacts via Apify & MCP." />
+  <style>
+    :root { --bg:#091118; --card:#101c26; --border:#1e3446; --text:#ecf6ff; --muted:#8fa9be; --accent:#10b981; --blue:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1080px; margin:0 auto; padding:48px 20px 80px; }
+    .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(16,185,129,.15); color:#6ee7b7; font-size:13px; font-weight:600; border:1px solid rgba(16,185,129,.35); margin-bottom:16px; }
+    h1 { font-size:clamp(28px,4vw,44px); line-height:1.15; margin-bottom:16px; letter-spacing:-.02em; }
+    .sub { color:var(--muted); font-size:17px; max-width:780px; margin-bottom:28px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:36px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:#042419; }
+    .btn-primary:hover { background:#059669; color:#fff; }
+    .btn-blue { background:var(--blue); color:#071a26; }
+    .btn-ghost { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-bottom:34px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .card h3 { font-size:16px; margin-bottom:6px; }
+    .card p { color:var(--muted); font-size:14px; }
+    .section-title { font-size:22px; margin:34px 0 14px; }
+    .sheet { background:#ffffff; color:#111827; border-radius:12px; overflow:hidden; border:1px solid #d1d5db; box-shadow:0 12px 32px rgba(0,0,0,.35); }
+    .sheet-bar { background:#1f6f43; color:#fff; padding:10px 16px; font-size:13px; font-weight:600; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:10px 12px; border:1px solid #e5e7eb; white-space:nowrap; }
+    th { background:#f3f4f6; color:#374151; font-weight:700; }
+    .pill-new { background:#dcfce7; color:#166534; padding:2px 7px; border-radius:5px; font-weight:600; font-size:12px; }
+    .pill-chg { background:#fef3c7; color:#92400e; padding:2px 7px; border-radius:5px; font-weight:600; font-size:12px; }
+    pre { background:#060c11; border:1px solid var(--border); border-radius:12px; padding:18px; overflow-x:auto; color:#bae6fd; font-size:13px; }
+    .cn-box { margin-top:40px; background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(56,189,248,.10)); border:1px solid rgba(16,185,129,.35); border-radius:16px; padding:26px; }
+    .cn-box h2 { font-size:20px; margin-bottom:8px; }
+    .cn-box p { color:var(--muted); font-size:14px; margin-bottom:16px; }
+    footer { margin-top:52px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+    footer a { color:#6ee7b7; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Apify Store Build 0.0.3 · Browser TLS + Sitemap Fallback · MCP Ready</span>
+    <h1>Export Any Competitor's Full Shopify Catalog, SKU Pricing, Tags &amp; Tech Stack</h1>
+    <p class="sub">
+      Turn any Shopify store URL into a clean Excel/JSON dataset: every SKU variant, compare-at discount %, 90-day new launches, 14-day price changes, 20+ installed marketing apps (Klaviyo, Meta Pixel, Judge.me, Recharge), and public contacts.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://apify.com/geofix-labs/shopify-store-intelligence-scraper" target="_blank" rel="noopener">Run Free on Apify Store / MCP &rarr;</a>
+      <a class="btn btn-blue" href="https://mbd.pub/o/author-bW6Smm5qaA==" target="_blank" rel="noopener">中文跨境选品 Excel 实战包 (面包多)</a>
+      <a class="btn btn-ghost" href="https://github.com/little7-qaq/shopify-store-intelligence-scraper" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h3>Full SKU &amp; Pricing Matrix</h3><p>Min/Max price, compare-at discount %, stock availability, and complete variant options per product.</p></div>
+      <div class="card"><h3>Launch &amp; Price Velocity</h3><p>Auto-flags <code>isNewLast90Days</code> new releases and <code>isUpdatedLast14Days</code> promo/price shifts.</p></div>
+      <div class="card"><h3>20+ App &amp; Pixel Stack</h3><p>Detects Klaviyo, Meta/TikTok Pixel, GA4, Judge.me, Loox, Okendo, Yotpo, Gorgias, Recharge, Klarna.</p></div>
+      <div class="card"><h3>Verified Cloud Run</h3><p>Tested live on <code>allbirds.com</code>: 50 products, 321 SKUs, 4 apps, and public contact email in 44s (~$0.001).</p></div>
+    </div>
+
+    <h2 class="section-title">Redacted Real Export Preview (From a 243-Product North America DTC Store)</h2>
+    <div class="sheet">
+      <div class="sheet-bar">
+        <span>Shopify_Competitor_Catalog_Clean.csv (Preview 5 of 243 rows)</span>
+        <span>21 Structured Columns · Ready for Excel / PivotTable</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Product Title (Redacted Brand)</th>
+              <th>Category</th>
+              <th>Price ($)</th>
+              <th>SKUs</th>
+              <th>Internal Tags Exposed</th>
+              <th>Launch Radar</th>
+              <th>Recent Move</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td><td>LaceEase Fleur Seamless Nursing Bra</td><td>Apparel</td><td>$49.99</td><td>18 / 18</td><td>服纺, 服纺品线</td><td><span class="pill-new">90d New</span></td><td><span class="pill-chg">14d Updated</span></td>
+            </tr>
+            <tr>
+              <td>2</td><td>Camera for Baby Monitor BM03 (1080p)</td><td>Baby Monitor</td><td>$79.99</td><td>2 / 2</td><td>baby monitor, baby safety</td><td><span class="pill-new">90d New</span></td><td><span class="pill-chg">14d Updated</span></td>
+            </tr>
+            <tr>
+              <td>3</td><td>1080p Full HD Camera BM01</td><td>Baby Monitor</td><td>$79.99</td><td>1 / 1</td><td>baby care, best baby monitor</td><td><span class="pill-new">90d New</span></td><td><span class="pill-chg">14d Updated</span></td>
+            </tr>
+            <tr>
+              <td>4</td><td>AirMesh Chic Nursing Bra</td><td>Apparel</td><td>$59.99</td><td>6 / 6</td><td>Busty, 服纺</td><td><span class="pill-new">90d New</span></td><td><span class="pill-chg">14d Updated</span></td>
+            </tr>
+            <tr>
+              <td>5</td><td>Breast Milk Storage Bottles (Narrow-Neck)</td><td>Accessories</td><td>$26.99</td><td>1 / 1</td><td>吸奶器小品, 小品主链</td><td><span class="pill-new">90d New</span></td><td><span class="pill-chg">14d Updated</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="section-title">Apify Store &amp; MCP Input Example</h2>
+    <pre>{
+  "storeUrls": ["https://allbirds.com", "https://gymshark.com"],
+  "maxProductsPerStore": 250,
+  "includeStoreIntelligence": true,
+  "onlyNewLast90Days": false
+}</pre>
+
+    <div class="cn-box">
+      <h2>跨境电商选品团队中文直达包（含 243 款真样表 + 本地脚本）</h2>
+      <p>不需要海外信用卡、不买动辄 $49/月的选品插件！访问 GeoFix Labs 面包多官方货架，直接获取完整脱敏样表、本地一键导 Excel 脚本、GeoFix 独立站体检包与 AI 办公效率手册，24 小时自动发货。</p>
+      <a class="btn btn-primary" href="https://mbd.pub/o/author-bW6Smm5qaA==" target="_blank" rel="noopener">前往 GeoFix Labs 面包多货架 &rarr;</a>
+    </div>
+
+    <footer>
+      <div>Built by <strong>GeoFix Labs</strong> · Listed on TensorBlock &amp; Sagargupta16 MCP Directories</div>
+      <div>
+        <a href="https://little7-qaq.github.io/app-store-reviews-pain-analyzer/">App Store Pain Analyzer</a> ·
+        <a href="https://little7-qaq.github.io/geofix-llmstxt-toolkit/">GeoFix GEO Toolkit</a> ·
+        <a href="https://apify.com/geofix-labs">Apify Profile</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
