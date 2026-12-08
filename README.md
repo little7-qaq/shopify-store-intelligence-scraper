@@ -38,6 +38,19 @@ Built with **browser TLS impersonation (`got-scraping`)** to bypass standard HTT
 ```
 
 
+## Local `stdio` MCP Server (Claude Desktop / Cursor / Smithery / Glama)
+
+```json
+{
+  "mcpServers": {
+    "shopify-store-intelligence": {
+      "command": "node",
+      "args": ["/path/to/shopify-store-intelligence-scraper/src/mcp-server.mjs"]
+    }
+  }
+}
+```
+
 ---
 
 ## More Tools by GeoFix Labs (Apify Store & MCP)

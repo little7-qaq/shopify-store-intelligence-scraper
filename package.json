@@ -4,10 +4,20 @@
   "type": "module",
   "description": "Fast Shopify Store Intelligence, Product Catalog, Pricing Strategy, 90-Day New Launches, Installed Apps & Public Contact Email Scraper (MCP-ready).",
   "main": "src/main.mjs",
+  "bin": {
+    "shopify-intel-mcp": "./src/mcp-server.mjs"
+  },
   "scripts": {
     "start": "node src/main.mjs",
+    "mcp": "node src/mcp-server.mjs",
     "test": "node test/smoke.mjs"
   },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/little7-qaq/shopify-store-intelligence-scraper.git"
+  },
+  "homepage": "https://little7-qaq.github.io/shopify-store-intelligence-scraper/",
   "dependencies": {
     "apify": "^3.4.0",
     "got-scraping": "^4.1.0"
