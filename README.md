@@ -1,6 +1,9 @@
 # Shopify Store Intelligence, Catalog, Pricing & Contact Scraper (MCP)
 
-> **Live 243-SKU Sample Table & Showcase**: https://little7-qaq.github.io/shopify-store-intelligence-scraper/ · **Run Free on Apify Store / MCP**: https://apify.com/geofix-labs/shopify-store-intelligence-scraper · **中文 243款样表+导出脚本包 (¥9.9)**: https://mbd.pub/o/bread/YZaXkp9ybQ==
+[![Glama MCP](https://glama.ai/mcp/servers/little7-qaq/shopify-store-intelligence-scraper/badges/score.svg)](https://glama.ai/mcp/servers/little7-qaq/shopify-store-intelligence-scraper)
+[![Live Showcase](https://img.shields.io/badge/Live_Samples-GitHub_Pages-10b981)](https://little7-qaq.github.io/shopify-store-intelligence-scraper/)
+
+> **Live Sample Tables & Showcase**: [243-SKU North America DTC Sample](https://little7-qaq.github.io/shopify-store-intelligence-scraper/samples/dtc-243-sku-preview.html) · [UK Pet DTC 239-Product / 1,118-SKU Benchmark](https://little7-qaq.github.io/shopify-store-intelligence-scraper/samples/uk-pet-dtc-cocopup-239-sku-teardown.html) · **Glama MCP Listing**: https://glama.ai/mcp/servers/little7-qaq/shopify-store-intelligence-scraper · **中文 243款样表+导出脚本包 (¥9.9)**: https://mbd.pub/o/bread/YZaXkp9ybQ==
 
 Extract **complete Shopify product catalogs, SKU variants, compare-at discount percentages, 90-day new launches, installed marketing apps/pixels, Shopify theme metadata, and public contact emails & social profiles** in one ultra-fast run.
 
@@ -50,6 +53,12 @@ Built with **browser TLS impersonation (`got-scraping`)** to bypass standard HTT
   }
 }
 ```
+
+### Inspect on Glama
+
+Explore our server listing on **[Glama (`glama.ai/mcp/servers/little7-qaq/shopify-store-intelligence-scraper`)](https://glama.ai/mcp/servers/little7-qaq/shopify-store-intelligence-scraper)** before installing to:
+- Browse the server's exposed MCP tools (`inspect_shopify_store`) and check its quality & security score.
+- Test the server online in your browser using **[MCP Inspector](https://glama.ai/mcp/inspector)**.
 
 ---
 
