@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confectionery &amp; Gifting Shopify Benchmark: The Cocoa Trees vs. Vosges Haut-Chocolat — GeoFix Labs</title>
+  <meta name="description" content="Live 20-row SKU pricing, gift-tier tagging, Rebuy upsell exclusion tags, and AOV architecture benchmark comparing The Cocoa Trees vs Vosges Haut-Chocolat." />
+  <style>
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:26px 16px 60px; line-height:1.5; }
+    .wrap { max-width:1220px; margin:0 auto; }
+    .top { background:#3f1d1d; color:#fff; padding:20px 24px; border-radius:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; margin-bottom:18px; }
+    .btn { background:#10b981; color:#022c22; text-decoration:none; padding:10px 16px; border-radius:8px; font-weight:700; font-size:13px; display:inline-block; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; margin-bottom:20px; }
+    .card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:15px 18px; box-shadow:0 2px 8px rgba(0,0,0,.03); }
+    .card h3 { margin:0 0 8px; font-size:14px; color:#7f1d1d; }
+    .card p { margin:0; font-size:13px; color:#334155; }
+    .tbl { background:#fff; border:1px solid #cbd5e1; border-radius:12px; overflow-x:auto; box-shadow:0 4px 16px rgba(0,0,0,.05); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:10px 11px; border-bottom:1px solid #e2e8f0; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; font-weight:700; white-space:nowrap; }
+    .foot { margin-top:20px; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:14px 18px; font-size:13px; color:#334155; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div style="font-size:12px;color:#fde68a;">Live Confectionery &amp; Gifting Shopify Benchmark · Extracted 2026-12-09 via GeoFix Shopify Store Intelligence MCP</div>
+        <div style="font-size:19px;font-weight:700;margin-top:3px;">The Cocoa Trees (250 Products / $9.30 Median) vs. Vosges Haut-Chocolat (156 Products / $42.00 Median)</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="https://apify.com/geofix-labs/shopify-store-intelligence-scraper" target="_blank" rel="noopener">Run Free on Any Shopify Competitor (MCP) &rarr;</a>
+        <a class="btn" style="background:#fde68a;color:#78350f;" href="https://mbd.pub/o/bread/YZaXkp9ybQ==" target="_blank" rel="noopener">中文版全店导出脚本+243款样表 (¥9.9 自动秒发)</a>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>1. Untapped Hamper Metadata Bug Found on The Cocoa Trees</h3>
+        <p><strong>Finding:</strong> Your 5 highest-AOV festive hampers (<code>Grand Jubilee $199</code>, <code>Winter Splendour $159</code>, <code>Joyful Celebration $69</code>, <code>Merry Surprises $45</code>, <code>Festive Cheer $39</code>) have <strong>empty Product Type &amp; zero Tags</strong>, while <code>$4.10</code> Lorenz potato chips are tagged <code>Gift Box</code>—burying high-margin hampers in gift filters.</p>
+      </div>
+      <div class="card">
+        <h3>2. Single-Unit $9.30 Median vs. $42.00 Gifting Ladder</h3>
+        <p><strong>The Cocoa Trees:</strong> <code>250</code> products / <code>252</code> variants (<strong>1.01 SKUs/item</strong>, median <strong>$9.30 SGD</strong>, only <strong>2%</strong> discounted).<br/><strong>Vosges Haut-Chocolat:</strong> Builds a <strong>$42.00 median / $68.23 avg</strong> ladder via piece-count tiers (<code>9pc $32–$42</code>, <code>22pc $130–$150</code>, <code>32pc $80</code>, <code>Gift Towers $95–$385</code>) with <strong>33%</strong> compare-at markdowns.</p>
+      </div>
+      <div class="card">
+        <h3>3. Rebuy Cart-Drawer &amp; Price-Band Operational Tags</h3>
+        <p><strong>Vosges Tag Hygiene:</strong> Explicitly tags price brackets (<code>$25-$75</code>), gift formats (<code>Gift Tower</code>, <code>Entertaining</code>), and cart-upsell exclusions (<code>exclude_rebuy</code>, <code>Hidden recommendation</code>, <code>Shopmy-Exclude</code>) so out-of-stock or coming-soon SKUs never leak into cart upsell widgets.</p>
+      </div>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Benchmark Product (Vosges Haut-Chocolat)</th>
+            <th>Product Type / Piece Tier</th>
+            <th>Shopify Price-Band, Occasion &amp; Rebuy Exclusion Tags</th>
+            <th>Price</th>
+            <th>Compare-At</th>
+            <th>Discount</th>
+            <th>In-Stock / Total SKUs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td>1</td>
+      <td><a href="https://vosgeschocolate.com/products/cacao-caramel" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Cacao Extra Caramels</a><div style="font-size:11px;color:#64748b;">Published: 2026-11-30</div></td>
+      <td>6 pieces</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">exclude_rebuy, Hidden recommendation, Shopmy-Exclude</span></td>
+      <td style="font-weight:700;color:#059669;">$18.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>0</strong> / 1</td>
+    </tr><tr>
+      <td>2</td>
+      <td><a href="https://vosgeschocolate.com/products/haut-chocolat-advent-calendar-limited-return" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Le Jardin de Cacao Advent Calendar</a><div style="font-size:11px;color:#64748b;">Published: 2026-11-27</div></td>
+      <td>Advent Calendar</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">Advent, Advent Calendar, Caramels, Chocolate, Christmas, Holiday, Holiday Gift, Limited Edition, Luxury Gift, Made in USA</span></td>
+      <td style="font-weight:700;color:#059669;">$250.00</td>
+      <td><span style="color:#64748b;text-decoration:line-through;">$375.00</span></td>
+      <td><strong style="color:#dc2626;">-33%</strong></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>3</td>
+      <td><a href="https://vosgeschocolate.com/products/white-box-la-bombe" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">White Box La Bombe</a><div style="font-size:11px;color:#64748b;">Published: 2026-11-17</div></td>
+      <td>(Unset)</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">New at Vosges</span></td>
+      <td style="font-weight:700;color:#059669;">$10.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>0</strong> / 1</td>
+    </tr><tr>
+      <td>4</td>
+      <td><a href="https://vosgeschocolate.com/products/brown-butter-truffle-tray" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Brown Butter Truffle Tray</a><div style="font-size:11px;color:#64748b;">Published: 2026-11-16</div></td>
+      <td>(Unset)</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">New at Vosges</span></td>
+      <td style="font-weight:700;color:#059669;">$52.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>0</strong> / 1</td>
+    </tr><tr>
+      <td>5</td>
+      <td><a href="https://vosgeschocolate.com/products/vegan-orange-truffle-tray" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Vegan Orange truffle tray</a><div style="font-size:11px;color:#64748b;">Published: 2026-11-16</div></td>
+      <td>(Unset)</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">New at Vosges</span></td>
+      <td style="font-weight:700;color:#059669;">$48.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>0</strong> / 1</td>
+    </tr><tr>
+      <td>6</td>
+      <td><a href="https://vosgeschocolate.com/products/brown-butter-truffles" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Brown Butter Truffles</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-20</div></td>
+      <td>32 pieces</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">32 Piece, Brown Butter, Dark Chocolate, Entertaining, Fall, New at Vosges, Sea Salt, Shopmy-Exclude, soiree luxe, Soirée</span></td>
+      <td style="font-weight:700;color:#059669;">$80.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>7</td>
+      <td><a href="https://vosgeschocolate.com/products/pumpkin-pie-truffles" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Pumpkin Pie Truffles</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-20</div></td>
+      <td>9 pieces</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">$25-$74, $25-$75, truffles</span></td>
+      <td style="font-weight:700;color:#059669;">$42.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>8</td>
+      <td><a href="https://vosgeschocolate.com/products/the-giving-table" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">The Giving Table</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-20</div></td>
+      <td>Gift Set</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">Chocolate Bars, Chocolate Caramels, Chocolate Centerpiece, Chocolate Collection, Chocolate Gift Set, Chocolate Gifts, Chocolate Truffles, Fall Collection, Gather &amp; Give, Giftable</span></td>
+      <td style="font-weight:700;color:#059669;">$385.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>9</td>
+      <td><a href="https://vosgeschocolate.com/products/cider-caramel-truffles" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Cider Caramel Truffles</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-20</div></td>
+      <td>32 pieces</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">32 Piece, coffee, Dark Chocolate, Entertaining, Fall, Shopmy-Exclude, soiree luxe, truffles</span></td>
+      <td style="font-weight:700;color:#059669;">$80.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>10</td>
+      <td><a href="https://vosgeschocolate.com/products/12-days-of-chocolate-calendar" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">12 Days of Chocolate Calendar</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-15</div></td>
+      <td>Gift Set</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">12 Parfums, 22 Piece, Advent, BFCM 2025, Chocolate Gift, exclude, gift set, Holiday, Holiday 2025, Holiday 2026</span></td>
+      <td style="font-weight:700;color:#059669;">$85.00</td>
+      <td><span style="color:#64748b;text-decoration:line-through;">$100.00</span></td>
+      <td><strong style="color:#dc2626;">-15%</strong></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>11</td>
+      <td><a href="https://vosgeschocolate.com/products/holiday-drinking-chocolate-trio-la-parisienne-aztec-bianca-gift-set" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">The Grand Drinking Chocolate Flight</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-06</div></td>
+      <td>Gift Set</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">10-30-25, Aztec, Chocolate Flight, Classic Christmas, Dark Chocolate, Drinking Chocolate, Eggnog, gift set, Gifts for Loved One, Holiday</span></td>
+      <td style="font-weight:700;color:#059669;">$68.00</td>
+      <td><span style="color:#64748b;text-decoration:line-through;">$75.00</span></td>
+      <td><strong style="color:#dc2626;">-9%</strong></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>12</td>
+      <td><a href="https://vosgeschocolate.com/products/the-holiday-toast" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">The Holiday Toast</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-06</div></td>
+      <td>Gift Set</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">Drinking Chocolate, Eggnog, gift set, Holiday, Marshmallows, White Chocolate</span></td>
+      <td style="font-weight:700;color:#059669;">$32.00</td>
+      <td><span style="color:#64748b;text-decoration:line-through;">$36.00</span></td>
+      <td><strong style="color:#dc2626;">-11%</strong></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>13</td>
+      <td><a href="https://vosgeschocolate.com/products/enchanted-vegan-gift-tower" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Enchanted Vegan Gift Tower</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-06</div></td>
+      <td>Gift Set</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">Blackberry, Coconut &amp; Banana, Dark Chocolate, Enchanted Vegan, gift set, Holiday, Matcha Green Tea, Vegan</span></td>
+      <td style="font-weight:700;color:#059669;">$125.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>14</td>
+      <td><a href="https://vosgeschocolate.com/products/snowbound-perfect-gift" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Snowbound Perfect Gift</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-06</div></td>
+      <td>Gift Set</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">25 pieces, Caramel Marshmallows, Exotic Truffles, gift set, Holiday</span></td>
+      <td style="font-weight:700;color:#059669;">$95.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>15</td>
+      <td><a href="https://vosgeschocolate.com/products/snowbound-little-gift" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Snowbound Little Gift</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-06</div></td>
+      <td>Gift Set</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">9 pieces, Cacao Caramel, gift set, Gingerbread Marshmallow, Holiday, Orange Praline, Red Fire Pecan</span></td>
+      <td style="font-weight:700;color:#059669;">$32.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>16</td>
+      <td><a href="https://vosgeschocolate.com/products/fireside-toffee" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Fireside Cinnamon Spice Toffee</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-06</div></td>
+      <td>1 piece</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">Caramel, Chilli, Dark Chocolate, Holiday, Holiday 2026, Pecan, Red Fire, Snowbound, Toffee</span></td>
+      <td style="font-weight:700;color:#059669;">$32.00</td>
+      <td><span style="color:#64748b;text-decoration:line-through;">$40.00</span></td>
+      <td><strong style="color:#dc2626;">-20%</strong></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>17</td>
+      <td><a href="https://vosgeschocolate.com/products/chocolate-forest-friends" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Chocolate Forest Friends</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-06</div></td>
+      <td>10 pieces</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">10 Piece, Caramel, Coconut, Dark Chocolate, Holiday, Holiday 2026, Macadamia, Milk Chocolate, Mixed Assortment, Snowbound</span></td>
+      <td style="font-weight:700;color:#059669;">$22.00</td>
+      <td><span style="color:#64748b;text-decoration:line-through;">$28.00</span></td>
+      <td><strong style="color:#dc2626;">-21%</strong></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>18</td>
+      <td><a href="https://vosgeschocolate.com/products/alpine-chocolate-gift-tower" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Alpine Chocolate Gift Tower</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-06</div></td>
+      <td>Gift Set</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">10 Parfums, 22 Pieces, Alpine, Bonbons, Dark Chocolate, gift set, Gift Tower, Holiday, Holiday 2026, Milk Chocolate</span></td>
+      <td style="font-weight:700;color:#059669;">$150.00</td>
+      <td><span style="color:#64748b;text-decoration:line-through;">$165.00</span></td>
+      <td><strong style="color:#dc2626;">-9%</strong></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>19</td>
+      <td><a href="https://vosgeschocolate.com/products/alpine-chocolate-ensemble" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Alpine Chocolate Ensemble</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-06</div></td>
+      <td>22 pieces</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">10 Parfums, 22 Pieces, Alpine, Bonbons, Chocolate Assortment, Dark Chocolate, Holiday, Holiday 2026, Milk Chocolate, Snowbound</span></td>
+      <td style="font-weight:700;color:#059669;">$130.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>20</td>
+      <td><a href="https://vosgeschocolate.com/products/the-snowbound-chocolate-retreat" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">The Snowbound Chocolate Retreat</a><div style="font-size:11px;color:#64748b;">Published: 2026-10-06</div></td>
+      <td>Gift Set</td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">Alpine, Chocolate Bars, Chocolate Novelties, Drinking Chocolate, gift set, Holiday, Holiday 2026, Marshmallows, Scarf, Snowbound</span></td>
+      <td style="font-weight:700;color:#059669;">$355.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="foot">
+      <div>
+        <strong>Want the full 250-product Cocoa Trees tag-cleanup CSV + Vosges 156-product benchmark CSV?</strong>
+        Inspect &amp; run the MCP server on <a href="https://glama.ai/mcp/servers/little7-qaq/shopify-store-intelligence-scraper" target="_blank" rel="noopener">Glama MCP</a> / <a href="https://github.com/little7-qaq/shopify-store-intelligence-scraper" target="_blank" rel="noopener">GitHub</a>, or grab the <a href="https://mbd.pub/o/bread/YZaXkp9ybQ==" target="_blank" rel="noopener">1-Click Export Script Kit (¥9.9 / Custom Export)</a>.
+      </div>
+      <div><a href="https://little7-qaq.github.io/shopify-store-intelligence-scraper/" style="color:#059669;font-weight:700;text-decoration:none;">&larr; Back to Shopify Store Intelligence Showcase</a></div>
+    </div>
+  </div>
+</body>
+</html>
