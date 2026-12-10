@@ -1,6 +1,6 @@
 {
   "name": "shopify-store-intelligence-scraper",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Fast Shopify Store Intelligence, Product Catalog, Pricing Strategy, 90-Day New Launches, Installed Apps & Public Contact Email Scraper (MCP-ready).",
   "main": "src/main.mjs",
@@ -21,5 +21,17 @@
   "dependencies": {
     "apify": "^3.4.0",
     "got-scraping": "^4.1.0"
-  }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "shopify",
+    "ecommerce",
+    "competitive-intelligence",
+    "pricing",
+    "web-scraping"
+  ]
 }
