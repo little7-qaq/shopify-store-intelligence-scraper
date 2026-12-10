@@ -78,14 +78,23 @@ async function runShopifyIntel(storeUrl, maxProducts = 50) {
 const TOOLS = [
   {
     name: 'analyze_shopify_store',
-    description: 'Extract a Shopify store catalog, SKU variant counts, min/max prices, compare-at discount percentages, 90-day new launches, internal tags, and installed marketing tech stack.',
+    title: 'Analyze Shopify Store Catalog, Pricing & Tech Stack',
+    description: 'Read-only extraction of a public Shopify storefront catalog, SKU variant counts, min/max prices, compare-at discount percentages, 90-day new launches, internal merchandising tags, and detected marketing apps/pixels.',
     inputSchema: {
       type: 'object',
       properties: {
-        storeUrl: { type: 'string', description: 'Shopify storefront URL or domain (e.g. https://allbirds.com)' },
-        maxProducts: { type: 'number', description: 'Maximum products to extract (1–250)', default: 30 },
+        storeUrl: { type: 'string', description: 'Public Shopify storefront URL or domain (e.g. https://allbirds.com)' },
+        maxProducts: { type: 'integer', description: 'Maximum products to extract from /products.json (1–250)', minimum: 1, maximum: 250, default: 30 },
       },
       required: ['storeUrl'],
+      additionalProperties: false,
+    },
+    annotations: {
+      title: 'Analyze Shopify Store Catalog & Pricing',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
     },
   },
 ];
@@ -121,6 +130,12 @@ rl.on('line', async (line) => {
       send({ jsonrpc: '2.0', id, result: {} });
     } else if (method === 'tools/list') {
       send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });
+    } else if (method === 'resources/list') {
+      send({ jsonrpc: '2.0', id, result: { resources: [] } });
+    } else if (method === 'resources/templates/list') {
+      send({ jsonrpc: '2.0', id, result: { resourceTemplates: [] } });
+    } else if (method === 'prompts/list') {
+      send({ jsonrpc: '2.0', id, result: { prompts: [] } });
     } else if (method === 'tools/call') {
       if (params?.name !== 'analyze_shopify_store') {
         throw new Error(`Unknown tool: ${params?.name}`);
