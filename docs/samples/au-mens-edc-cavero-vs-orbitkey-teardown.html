@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Australian Men's EDC &amp; Key Organiser Shopify Teardown: CAVERO vs. Orbitkey Australia — GeoFix Labs</title>
+  <meta name="description" content="20-row live Shopify SKU, variant hygiene, pricing ladder, and bundle conversion teardown comparing CAVERO (caveroessentials.store) against Melbourne category leader Orbitkey Australia (orbitkey.com.au)." />
+  <style>
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:26px 16px 60px; line-height:1.5; }
+    .wrap { max-width:1240px; margin:0 auto; }
+    .top { background:#0f172a; color:#fff; padding:20px 24px; border-radius:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; margin-bottom:18px; }
+    .btn { background:#10b981; color:#022c22; text-decoration:none; padding:10px 16px; border-radius:8px; font-weight:700; font-size:13px; display:inline-block; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-bottom:20px; }
+    .card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:15px 18px; box-shadow:0 2px 8px rgba(0,0,0,.03); }
+    .card h3 { margin:0 0 8px; font-size:14px; color:#991b1b; }
+    .card p { margin:0; font-size:13px; color:#334155; }
+    .tbl { background:#fff; border:1px solid #cbd5e1; border-radius:12px; overflow-x:auto; box-shadow:0 4px 16px rgba(0,0,0,.05); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:10px 11px; border-bottom:1px solid #e2e8f0; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; font-weight:700; white-space:nowrap; }
+    .foot { margin-top:20px; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:14px 18px; font-size:13px; color:#334155; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div style="font-size:12px;color:#6ee7b7;">Live Australian Men's EDC Shopify Diagnostic · Extracted 2026-12-10 via GeoFix Shopify Store Intelligence MCP</div>
+        <div style="font-size:19px;font-weight:700;margin-top:3px;">Why 62 Visits Produced 0 Add-to-Carts: CAVERO (6 Products / A$49.99 Median) vs. Orbitkey Australia (136 Products / A$69.00 Median)</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="https://apify.com/geofix-labs/shopify-store-intelligence-scraper" target="_blank" rel="noopener">Run Free on Any Shopify Competitor (MCP) &rarr;</a>
+        <a class="btn" style="background:#fde68a;color:#78350f;" href="https://mbd.pub/o/bread/YZaXkp9ybQ==" target="_blank" rel="noopener">中文版全店导出脚本+243款样表 (¥9.9 自动秒发)</a>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>1. CRITICAL Trust Killer: "China Mainland" Variant Exposed</h3>
+        <p><strong>Found in live JSON:</strong> On <code>The Everyday Key Organiser (A$44.99)</code>, your Shopify variant selector literally exposes uncleaned supplier ship-from options (<code>Blue / China Mainland</code> &amp; <code>Black / China Mainland</code>). For Australian shoppers—especially when Melbourne-born category leader <strong>Orbitkey</strong> sells its official <code>Key Organiser Active</code> locally for <strong>A$38.00</strong> and <code>Hybrid Leather</code> for <strong>A$45.00</strong>—seeing <code>China Mainland</code> at A$44.99 kills add-to-cart trust immediately.</p>
+      </div>
+      <div class="card">
+        <h3>2. 48-Variant Mobile Overload on Chain Bracelet Duo</h3>
+        <p><strong>Found in live JSON:</strong> <code>The Chain Bracelet Duo (A$54.99)</code> packs <strong>48 variants</strong> (<code>silver Set 1..4</code>, <code>gold Set 1..4</code>, <code>black Set 1..4</code> &times; 4 wrist lengths, with inconsistent lowercase casing) into one PDP. Split each Set design into its own visual product card (3 colours &times; 4 sizes = 12 clean variants) so mobile visitors don't bounce on option fatigue.</p>
+      </div>
+      <div class="card">
+        <h3>3. 83% Blank Product Type, 0 Tags &amp; Missing A$15–$20 Add-Ons</h3>
+        <p><strong>Found in live JSON:</strong> 5 of your 6 items have <strong>empty <code>product_type</code></strong> and <strong>zero <code>tags</code></strong> (starving Google Shopping &amp; Shopify Shop organic discovery), with <strong>0%</strong> compare-at gift bundles. <strong>Orbitkey AU</strong> converts cold gift buyers via A$7.50–A$19.90 impulse add-ons (<code>Multi-Tool v2 A$18</code>, <code>Quick Release Ring A$19.90</code>), 20%-off compare-at gift sets, and explicit <code>afterpay</code> / <code>monogramming</code> / <code>bundle-discount</code> tags.</p>
+      </div>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Store &amp; Product</th>
+            <th>Product Type</th>
+            <th>Variant Hygiene / Shopify Operational Tags</th>
+            <th>Price (AUD)</th>
+            <th>Compare-At</th>
+            <th>Discount</th>
+            <th>In-Stock / Total SKUs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td>1</td>
+      <td><span style="background:#0f172a;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">CAVERO (Target)</span><br/><a href="https://caveroessentials.store/products/essential-bifold-wallet-classic" target="_blank" rel="noopener" style="color:#0f172a;font-weight:700;text-decoration:none;">The Essential Bifold Wallet</a></td>
+      <td>Wallets</td>
+      <td><span style="background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:4px;font-size:11.5px;">0 Tags · 0% Compare-At</span><div style="font-size:11px;color:#475569;margin-top:3px;">Variants: Black:$49.99 | Coffee:$49.99</div></td>
+      <td style="font-weight:700;color:#0f172a;">A$49.99</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>2</strong> / 2</td>
+    </tr><tr>
+      <td>2</td>
+      <td><span style="background:#0f172a;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">CAVERO (Target)</span><br/><a href="https://caveroessentials.store/products/classic-cuban-chain" target="_blank" rel="noopener" style="color:#0f172a;font-weight:700;text-decoration:none;">The Classic Cuban Chain</a></td>
+      <td><span style="color:#dc2626;font-weight:700;">(EMPTY / 未分类)</span></td>
+      <td><span style="background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:4px;font-size:11.5px;">0 Tags · 0% Compare-At</span><div style="font-size:11px;color:#475569;margin-top:3px;">Variants: Black / 50cm / 3mm:$49.99 | Black / 60cm / 3mm:$49.99 | Silver / 40cm / 3mm:$49.99 | Gold / 60c</div></td>
+      <td style="font-weight:700;color:#0f172a;">A$49.99</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>9</strong> / 9</td>
+    </tr><tr style="background:#fffbeb;">
+      <td>3</td>
+      <td><span style="background:#0f172a;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">CAVERO (Target)</span><br/><a href="https://caveroessentials.store/products/chain-bracelet-duo" target="_blank" rel="noopener" style="color:#0f172a;font-weight:700;text-decoration:none;">The Chain Bracelet Duo</a></td>
+      <td><span style="color:#dc2626;font-weight:700;">(EMPTY / 未分类)</span></td>
+      <td><span style="background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:4px;font-size:11.5px;font-weight:700;">UX Friction: 48 ungrouped variants ("silver Set 1".."black Set 4") in 1 product</span><div style="font-size:11px;color:#475569;margin-top:3px;">Variants: silver Set 1 / 21cm:$54.99 | gold Set 4 / 23cm:$54.99 | silver Set 1 / 18cm:$54.99 | gold Set 4</div></td>
+      <td style="font-weight:700;color:#0f172a;">A$54.99</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>48</strong> / 48</td>
+    </tr><tr>
+      <td>4</td>
+      <td><span style="background:#0f172a;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">CAVERO (Target)</span><br/><a href="https://caveroessentials.store/products/classic-cuban-bracelet" target="_blank" rel="noopener" style="color:#0f172a;font-weight:700;text-decoration:none;">The Classic Cuban Bracelet</a></td>
+      <td><span style="color:#dc2626;font-weight:700;">(EMPTY / 未分类)</span></td>
+      <td><span style="background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:4px;font-size:11.5px;">0 Tags · 0% Compare-At</span><div style="font-size:11px;color:#475569;margin-top:3px;">Variants: Gold / 18cm / 3mm:$39.99 | Gold / 18cm / 5mm:$39.99 | Silver / 18cm / 3mm:$39.99 | Silver / 18c</div></td>
+      <td style="font-weight:700;color:#0f172a;">A$39.99</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>4</strong> / 4</td>
+    </tr><tr style="background:#fef2f2;">
+      <td>5</td>
+      <td><span style="background:#0f172a;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">CAVERO (Target)</span><br/><a href="https://caveroessentials.store/products/everyday-key-organiser" target="_blank" rel="noopener" style="color:#0f172a;font-weight:700;text-decoration:none;">The Everyday Key Organiser</a></td>
+      <td><span style="color:#dc2626;font-weight:700;">(EMPTY / 未分类)</span></td>
+      <td><span style="background:#dc2626;color:#fff;padding:2px 7px;border-radius:4px;font-size:11.5px;font-weight:700;">CRITICAL: Variant exposes "Blue / China Mainland" &amp; "Black / China Mainland"</span><div style="font-size:11px;color:#475569;margin-top:3px;">Variants: Blue / China Mainland:$44.99 | Black / China Mainland:$44.99</div></td>
+      <td style="font-weight:700;color:#0f172a;">A$44.99</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>2</strong> / 2</td>
+    </tr><tr>
+      <td>6</td>
+      <td><span style="background:#0f172a;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">CAVERO (Target)</span><br/><a href="https://caveroessentials.store/products/everyday-key-keeper" target="_blank" rel="noopener" style="color:#0f172a;font-weight:700;text-decoration:none;">The Everyday Key Keeper</a></td>
+      <td><span style="color:#dc2626;font-weight:700;">(EMPTY / 未分类)</span></td>
+      <td><span style="background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:4px;font-size:11.5px;">0 Tags · 0% Compare-At</span><div style="font-size:11px;color:#475569;margin-top:3px;">Variants: Blue:$44.99 | Black:$44.99 | Brown:$44.99 | Red:$44.99</div></td>
+      <td style="font-weight:700;color:#0f172a;">A$44.99</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>4</strong> / 4</td>
+    </tr><tr>
+      <td>7</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/key-organiser-set-active-multi-tool-v2" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Key Organiser Active + Multi-Tool v2 Set</a></td>
+      <td>Gift Sets</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active, bfcm25, gift-set, key-organiser, Keys &amp; Accessories, last-chance</span></td>
+      <td style="font-weight:700;color:#059669;">A$46.75</td>
+      <td>A$55.00</td>
+      <td><strong style="color:#dc2626;">-15%</strong></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>8</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/key-organiser-hybrid-leather" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Key Organiser Hybrid Leather</a></td>
+      <td>Key Organisers</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active, afterpay, bfcm25, boldoptions, key-organiser, Keys &amp; Accessories, monogramming, persona</span></td>
+      <td style="font-weight:700;color:#059669;">A$45.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>6</strong> / 6</td>
+    </tr><tr>
+      <td>9</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/key-organiser-crazy-horse" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Key Organiser Crazy-Horse</a></td>
+      <td>Key Organisers</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active, afterpay, bfcm25, boldoptions, key-organiser, Keys &amp; Accessories, monogramming, persona</span></td>
+      <td style="font-weight:700;color:#059669;">A$55.00</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>5</strong> / 5</td>
+    </tr><tr>
+      <td>10</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/key-organiser-pro-cosmic" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Key Organiser Pro Cosmic Range</a></td>
+      <td>Key Organisers</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active, boldoptions, Free Gift, key-organiser, Keys &amp; Accessories, monogramming</span></td>
+      <td style="font-weight:700;color:#059669;">A$99.90</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 2</td>
+    </tr><tr>
+      <td>11</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/key-organiser-tracker-leather" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Key Organiser Tracker Leather</a></td>
+      <td>Key Organisers</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active, boldoptions, Free Gift, key-organiser, Keys &amp; Accessories, leather, monogramming, orbit</span></td>
+      <td style="font-weight:700;color:#059669;">A$119.90</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>3</strong> / 3</td>
+    </tr><tr>
+      <td>12</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/disney-quick-release-ring-sale" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Disney | Orbitkey Quick Release Ring</a></td>
+      <td>Disney™</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active, bfcm25, bundle-discount, Keys &amp; Accessories, last-chance</span></td>
+      <td style="font-weight:700;color:#059669;">A$19.92</td>
+      <td>A$24.90</td>
+      <td><strong style="color:#dc2626;">-20%</strong></td>
+      <td><strong>4</strong> / 4</td>
+    </tr><tr>
+      <td>13</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/multi-tool-v2-cosmic" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Multi-Tool v2 Cosmic Range</a></td>
+      <td>Key Organiser Add-Ons</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active, Keys &amp; Accessories, orbitkey_vip_25</span></td>
+      <td style="font-weight:700;color:#059669;">A$29.90</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>14</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/clip-v2-add-on" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Clip v2 Add-On</a></td>
+      <td>EDC Add-Ons</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active, afterpay, bfcm25, Keys &amp; Accessories, orbitkey_vip_25</span></td>
+      <td style="font-weight:700;color:#059669;">A$19.90</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>2</strong> / 2</td>
+    </tr><tr>
+      <td>15</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/airtag-case" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Slim Case for AirTag</a></td>
+      <td>EDC Add-Ons</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active, afterpay, bfcm25, orbitkey_vip_25, Tech, Tracking &amp; Accessories</span></td>
+      <td style="font-weight:700;color:#059669;">A$19.90</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>2</strong> / 2</td>
+    </tr><tr>
+      <td>16</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/leather-key-organiser-cognac-tan-bottle-opener" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Leather Key Organiser - Cognac Tan + Bottle Opener</a></td>
+      <td>Key Organisers</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">hidden, hide_from_search, htf_exclude</span></td>
+      <td style="font-weight:700;color:#059669;">A$62.50</td>
+      <td><span style="color:#94a3b8;">—</span></td>
+      <td><span style="color:#64748b;">0%</span></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>17</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/orbitkey-x-chipolo-bluetooth-tracker-v2" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Orbitkey x Chipolo Bluetooth Tracker v2</a></td>
+      <td>Key Organiser Add-Ons</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active, afterpay, bfcm25, Keys &amp; Accessories, last-chance, orbitkey_vip_15, sale, Tech, Trackin</span></td>
+      <td style="font-weight:700;color:#059669;">A$43.92</td>
+      <td>A$54.90</td>
+      <td><strong style="color:#dc2626;">-20%</strong></td>
+      <td><strong>1</strong> / 1</td>
+    </tr><tr>
+      <td>18</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/mobile-work-kit" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Mobile Work Kit</a></td>
+      <td>Bundles</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">Bundle SKU (compare-at anchor)</span></td>
+      <td style="font-weight:700;color:#059669;">A$91.84</td>
+      <td>A$119.80</td>
+      <td><strong style="color:#dc2626;">-20%</strong></td>
+      <td><strong>12</strong> / 18</td>
+    </tr><tr>
+      <td>19</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/work-from-anywhere-set" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Work From Anywhere Set</a></td>
+      <td>Bundles</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">Bundle SKU (compare-at anchor)</span></td>
+      <td style="font-weight:700;color:#059669;">A$135.84</td>
+      <td>A$169.80</td>
+      <td><strong style="color:#dc2626;">-20%</strong></td>
+      <td><strong>8</strong> / 12</td>
+    </tr><tr>
+      <td>20</td>
+      <td><span style="background:#059669;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;">Orbitkey AU (Benchmark)</span><br/><a href="https://www.orbitkey.com.au/products/essentials-work-duo" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;">Essentials Work Duo</a></td>
+      <td>Bundles</td>
+      <td><span style="background:#ecfdf5;color:#065f46;padding:2px 6px;border-radius:4px;font-size:11.5px;display:inline-block;line-height:1.35;">active</span></td>
+      <td style="font-weight:700;color:#059669;">A$143.12</td>
+      <td>A$178.90</td>
+      <td><strong style="color:#dc2626;">-20%</strong></td>
+      <td><strong>30</strong> / 30</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="foot">
+      <div>Generated by <strong>GeoFix Labs · Shopify Store Intelligence MCP</strong> (<a href="https://glama.ai/mcp/servers/little7-qaq/shopify-store-intelligence-scraper" target="_blank" rel="noopener">Glama Verified</a> · <a href="https://github.com/little7-qaq/shopify-store-intelligence-scraper" target="_blank" rel="noopener">GitHub v1.0.0</a>)</div>
+      <div><a href="https://mbd.pub/o/bread/YZaXkp9ybQ==" target="_blank" rel="noopener">Shopify 竞品全店导出 Excel 实战包 (¥9.9)</a> · <a href="https://mbd.pub/o/bread/YZaXk51vZg==" target="_blank" rel="noopener">App Store 差评清洗包 (¥9.9)</a></div>
+    </div>
+  </div>
+</body>
+</html>
